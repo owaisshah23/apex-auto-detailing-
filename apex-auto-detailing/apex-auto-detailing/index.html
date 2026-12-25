@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Auto Studio — Luxury Car Detailing, Ceramic Coating &amp; PPF</title>
+  <meta name="description" content="Precision automotive detailing, multi-stage paint correction, 9H ceramic coating, XPEL PPF, ceramic window tint, and mobile concierge detailing in San Francisco." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Info Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="status-dot"></span>
+        <span>Accepting bookings • Climate-Controlled Studio &amp; Mobile Valet</span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:+14158904420" class="topbar-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (+92) 3039921468
+        </a>
+        <span class="topbar-divider">•</span>
+        <span class="topbar-hours">Mon–Sat 8:00 AM – 6:30 PM</span>
+        <button type="button" class="topbar-bookings-btn" id="openMyBookingsBtn">
+          My Bookings <span class="badge-count" id="savedBookingsCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Apex Auto Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3L29 27H22.2L16 15L9.8 27H3L16 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M11.5 22H20.5" stroke="#D4A853" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">APEX</span>
+          <span class="brand-sub">AUTO STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#process">Process</a>
+        <a href="#memberships">Club</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#booking" class="btn btn-primary btn-sm">Book Now</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobileNavBackdrop" hidden></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-name">APEX <span class="gold">STUDIO</span></span>
+      <button type="button" class="icon-close" id="closeMobileNavBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages &amp; Pricing</a>
+      <a href="#results">Before &amp; After</a>
+      <a href="#gallery">Portfolio Gallery</a>
+      <a href="#process">Our 6-Step Process</a>
+      <a href="#studio-mobile">Studio vs Mobile</a>
+      <a href="#memberships">Maintenance Club</a>
+      <a href="#reviews">Client Reviews</a>
+      <a href="#gift-cards">Gift Cards</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <button type="button" class="btn btn-outline btn-full" id="mobileMyBookingsBtn">View My Bookings</button>
+      <a href="#booking" class="btn btn-primary btn-full">Book Appointment</a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/images/ppf-install.jpg" alt="Satin stealth charcoal exotic coupe inside Apex Auto Studio under linear LED lighting" class="hero-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            Certified Ceramic, PPF &amp; Concours Detailing
+          </div>
+          <h1 class="hero-title">
+            Perfection down to the <span class="gold-text">last micron.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Bespoke paint correction, 9H nano-ceramic coatings, self-healing XPEL paint protection film, and surgical interior restoration — in our climate-controlled studio or delivered via mobile valet.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#booking" class="btn btn-primary btn-lg">
+              Book Appointment
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#packages" class="btn btn-glass btn-lg">Calculate Estimate</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <div class="trust-value">2,400+</div>
+              <div class="trust-label">Vehicles Perfected</div>
+            </div>
+            <div class="trust-sep"></div>
+            <div class="trust-item">
+              <div class="trust-value">4.9<span class="gold">★</span></div>
+              <div class="trust-label">380+ Verified Reviews</div>
+            </div>
+            <div class="trust-sep"></div>
+            <div class="trust-item">
+              <div class="trust-value">10 Yr</div>
+              <div class="trust-label">Warranty Available</div>
+            </div>
+            <div class="trust-sep"></div>
+            <div class="trust-item">
+              <div class="trust-value">100%</div>
+              <div class="trust-label">Insured &amp; Bonded</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-badge">Quick Price Preview</div>
+          <h3>Instant Estimate</h3>
+          <p class="muted small">Choose your vehicle size to preview starting prices for our flagship services.</p>
+          <div class="hero-size-pills" id="heroSizePills">
+            <button type="button" class="pill active" data-vehicle="coupe">Sedan</button>
+            <button type="button" class="pill" data-vehicle="suv">SUV</button>
+            <button type="button" class="pill" data-vehicle="truck">Truck</button>
+            <button type="button" class="pill" data-vehicle="exotic">Exotic</button>
+          </div>
+          <ul class="hero-price-list" id="heroPriceList"></ul>
+          <a href="#packages" class="btn btn-outline btn-full btn-sm">Customize With Add-Ons →</a>
+        </aside>
+      </div>
+
+      <a href="#services" class="scroll-cue" aria-label="Scroll to services">
+        <span>Scroll</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Certified Partners Strip -->
+    <section class="partners-strip" aria-label="Authorized Brands and Equipment">
+      <div class="container">
+        <div class="partners-label">Authorized Installer &amp; Equipment Partners</div>
+        <div class="partners-grid" id="partnersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <div class="section-kicker">Complete Car Care Suite</div>
+            <h2 class="section-title">Every surface, <span class="gold-text">engineered to shine.</span></h2>
+            <p class="section-desc">From safe maintenance washes to concours-level paint correction and full-body stone-chip armor, every treatment is tailored to your paint system.</p>
+          </div>
+          <div class="filter-pills" id="serviceFilters" role="tablist" aria-label="Filter services">
+            <button type="button" class="filter-pill active" data-filter="All">All Services</button>
+            <button type="button" class="filter-pill" data-filter="Detailing">Detailing</button>
+            <button type="button" class="filter-pill" data-filter="Restoration">Restoration</button>
+            <button type="button" class="filter-pill" data-filter="Protection">Protection</button>
+            <button type="button" class="filter-pill" data-filter="Specialty">Specialty</button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Packages & Interactive Pricing Calculator -->
+    <section class="section section-alt" id="packages">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-kicker">Transparent Pricing Calculator</div>
+          <h2 class="section-title">Build your <span class="gold-text">detailing package.</span></h2>
+          <p class="section-desc">Select your vehicle type, choose a tier, and toggle optional specialty add-ons for an exact real-time price and duration estimate.</p>
+        </div>
+
+        <!-- Step 1: Vehicle Size Selector -->
+        <div class="calculator-step">
+          <div class="step-label"><span class="mono gold">01</span> Select Vehicle Size</div>
+          <div class="vehicle-selector" id="vehicleSelector"></div>
+        </div>
+
+        <!-- Step 2: Packages Grid -->
+        <div class="calculator-step">
+          <div class="step-label"><span class="mono gold">02</span> Choose Package Tier</div>
+          <div class="packages-grid" id="packagesGrid"></div>
+        </div>
+
+        <!-- Step 3: Add-Ons -->
+        <div class="calculator-step">
+          <div class="step-label-row">
+            <div class="step-label"><span class="mono gold">03</span> Optional Specialty Add-Ons</div>
+            <button type="button" class="text-btn" id="clearAddOnsBtn">Clear add-ons</button>
+          </div>
+          <div class="addons-grid" id="addonsGrid"></div>
+        </div>
+
+        <!-- Live Estimate Summary Bar -->
+        <div class="estimate-bar" id="estimateBar">
+          <div class="estimate-bar-info">
+            <div class="estimate-chip" id="estVehicleLabel">Coupe / Sedan</div>
+            <div class="estimate-selection">
+              <strong id="estPackageLabel">Signature Full Detail</strong>
+              <span class="muted" id="estAddonsLabel">• No add-ons selected</span>
+            </div>
+          </div>
+          <div class="estimate-bar-metrics">
+            <div class="estimate-metric">
+              <span class="metric-label">Est. Time</span>
+              <span class="metric-val mono" id="estDurationLabel">6 hrs</span>
+            </div>
+            <div class="estimate-metric total">
+              <span class="metric-label">Total Estimate</span>
+              <span class="metric-val mono gold" id="estTotalLabel">$449</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="bookConfigBtn">
+              Book This Setup →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before & After Comparison Slider -->
+    <section class="section" id="results">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <div class="section-kicker">Visual Proof</div>
+            <h2 class="section-title">Drag to see the <span class="gold-text">transformation.</span></h2>
+            <p class="section-desc">Compare swirl-laden, dull surfaces against our calibrated machine-corrected, satin-dressed final finishes.</p>
+          </div>
+          <div class="filter-pills" id="compareTabs" role="tablist" aria-label="Comparison scenarios"></div>
+        </div>
+
+        <div class="compare-layout">
+          <div class="compare-frame" id="compareFrame" role="region" aria-label="Before and after image comparison slider">
+            <!-- After (Base Layer) -->
+            <img src="assets/images/mirror-hood.jpg" alt="After detailing transformation" class="compare-img compare-after-img" id="compareAfterImg" />
+            <!-- Before (Clipped Layer with realistic defect overlay) -->
+            <div class="compare-before-wrap" id="compareBeforeWrap">
+              <img src="assets/images/mirror-hood.jpg" alt="Before detailing transformation" class="compare-img compare-before-img" id="compareBeforeImg" />
+              <div class="defect-overlay fx-swirls" id="defectOverlay"></div>
+            </div>
+            <span class="compare-tag tag-before" id="compareBeforeTag">Before — Swirls &amp; Haze</span>
+            <span class="compare-tag tag-after" id="compareAfterTag">After — 95% Mirror Clarity</span>
+            <div class="compare-divider" id="compareDivider">
+              <div class="compare-handle" tabindex="0" role="slider" aria-label="Comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="compareHandle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <aside class="compare-details">
+            <span class="service-pill" id="compareServiceBadge">2-Stage Paint Correction + 5-Yr Ceramic</span>
+            <h3 id="compareVehicleTitle">2023 Porsche 911 Carrera GTS</h3>
+            <p class="muted" id="compareNote"></p>
+            <div class="compare-metrics" id="compareMetrics"></div>
+            <div class="compare-tip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Tip: Drag the slider or use left/right arrow keys to inspect both finishes closely.</span>
+            </div>
+            <a href="#booking" class="btn btn-primary btn-full">Request Paint Assessment</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Step Detailing Process -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-kicker">Precision Methodology</div>
+          <h2 class="section-title">Our 6-step <span class="gold-text">studio workflow.</span></h2>
+          <p class="section-desc">No shortcuts, no automated brushes, no filler glazes. Every vehicle follows a documented inspection-to-cure discipline.</p>
+        </div>
+        <div class="process-grid" id="processGrid"></div>
+      </div>
+    </section>
+
+    <!-- Portfolio Gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <div class="section-kicker">Recent Studio Builds</div>
+            <h2 class="section-title">Finished <span class="gold-text">portfolio gallery.</span></h2>
+            <p class="section-desc">Click any vehicle to inspect the exact protection chemistry, correction stage, and hours invested.</p>
+          </div>
+          <div class="filter-pills" id="galleryFilters" role="tablist" aria-label="Filter gallery">
+            <button type="button" class="filter-pill active" data-filter="All">All</button>
+            <button type="button" class="filter-pill" data-filter="Ceramic Coating">Ceramic</button>
+            <button type="button" class="filter-pill" data-filter="Paint Correction">Correction</button>
+            <button type="button" class="filter-pill" data-filter="Interior">Interior</button>
+            <button type="button" class="filter-pill" data-filter="PPF">PPF</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- In-Studio vs Mobile Service & Service Area -->
+    <section class="section section-alt" id="studio-mobile">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-kicker">Flexible Service Modes</div>
+          <h2 class="section-title">Your driveway or <span class="gold-text">our climate bay.</span></h2>
+          <p class="section-desc">Choose the convenience of our self-contained mobile concierge van or drop off at our dust-filtered studio for multi-day armor installs.</p>
+        </div>
+
+        <div class="compare-modes-grid">
+          <article class="mode-card featured">
+            <div class="mode-tag">Recommended for Ceramic &amp; PPF</div>
+            <h3>In-Studio Flagship Bay</h3>
+            <p class="muted">742 Harrison Street, Bay 4, San Francisco, CA 94107</p>
+            <ul class="check-list">
+              <li>Dust-filtered, temperature-controlled curing bay</li>
+              <li>Calibrated Scangrip overhead inspection tunnels</li>
+              <li>Short-wave infrared ceramic curing lamps</li>
+              <li>24/7 CCTV monitored overnight indoor storage</li>
+              <li>Uber Black drop-off &amp; pickup coordination available</li>
+            </ul>
+            <a href="#booking" class="btn btn-primary btn-sm" data-preselect-mode="studio">Book Studio Drop-Off</a>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-tag subtle">Zero Water or Power Required</div>
+            <h3>Mobile Concierge Van</h3>
+            <p class="muted">Delivered straight to your home, garage, or office parking</p>
+            <ul class="check-list">
+              <li>Onboard 100-gallon deionized spotless water tank</li>
+              <li>Whisper-quiet battery power for high-rise garages</li>
+              <li>Commercial 280°F steam &amp; hot-water extractor</li>
+              <li>Ideal for Full Details, Interior Revival &amp; Club washes</li>
+              <li>Flat +$49 mobile dispatch fee across metro zones</li>
+            </ul>
+            <a href="#booking" class="btn btn-outline btn-sm" data-preselect-mode="mobile">Book Mobile Service</a>
+          </article>
+
+          <article class="mode-card map-card">
+            <div class="mode-tag subtle">Service Coverage</div>
+            <h3>Bay Area Zones</h3>
+            <div class="stylized-map" aria-label="Coverage map around San Francisco Bay Area">
+              <div class="map-grid-lines"></div>
+              <div class="map-pulse"></div>
+              <div class="map-pin">
+                <span class="pin-dot"></span>
+                <span class="pin-label">Apex Studio HQ</span>
+              </div>
+              <div class="map-ring r1"></div>
+              <div class="map-ring r2"></div>
+              <div class="map-ring r3"></div>
+            </div>
+            <div class="area-badges" id="serviceAreasGrid"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Maintenance Club / Memberships -->
+    <section class="section" id="memberships">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <div class="section-kicker">Maintenance Club</div>
+            <h2 class="section-title">Keep that freshly detailed look <span class="gold-text">all year.</span></h2>
+            <p class="section-desc">Pause, skip, or cancel anytime. Priority booking slots and ceramic-safe products every single visit.</p>
+          </div>
+          <div class="billing-toggle" role="group" aria-label="Billing frequency">
+            <button type="button" class="toggle-opt active" data-billing="monthly">Monthly</button>
+            <button type="button" class="toggle-opt" data-billing="annual">Annual <span class="save-badge">Save 15%</span></button>
+          </div>
+        </div>
+        <div class="memberships-grid" id="membershipsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Verified Reviews -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="reviews-header-layout">
+          <div>
+            <div class="section-kicker">Verified Owners</div>
+            <h2 class="section-title">Trusted by collectors &amp; <span class="gold-text">daily drivers.</span></h2>
+            <p class="section-desc">Every review comes from a verified invoice—from Porsche GT3s and Ferraris to family SUVs.</p>
+          </div>
+          <div class="rating-summary-card">
+            <div class="rating-big">
+              <span class="rating-score">4.9</span>
+              <div class="rating-stars">★★★★★</div>
+              <span class="muted small">384 Verified Reviews</span>
+            </div>
+            <div class="rating-bars">
+              <div class="bar-row"><span>5★</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><span>93%</span></div>
+              <div class="bar-row"><span>4★</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span>6%</span></div>
+              <div class="bar-row"><span>3★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span>1%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Aftercare Guide -->
+    <section class="section" id="aftercare">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-kicker">Owner Education</div>
+          <h2 class="section-title">Protect your <span class="gold-text">investment.</span></h2>
+          <p class="section-desc">Simple care guidelines to keep your ceramic coating, PPF, and corrected clear coat looking liquid-wet for years.</p>
+        </div>
+
+        <div class="aftercare-shell">
+          <div class="aftercare-tabs" id="aftercareTabs"></div>
+          <div class="aftercare-panel" id="aftercarePanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Cards Interactive Builder -->
+    <section class="section section-alt" id="gift-cards">
+      <div class="container">
+        <div class="gift-layout">
+          <div class="gift-copy">
+            <div class="section-kicker">Digital &amp; Printed Vouchers</div>
+            <h2 class="section-title">Gift a <span class="gold-text">showroom finish.</span></h2>
+            <p class="section-desc">Ideal for birthdays, new car deliveries, anniversaries, or corporate appreciation. Never expires and valid on every studio or mobile service.</p>
+
+            <div class="gift-controls">
+              <div class="amount-pills" id="giftAmounts">
+                <button type="button" class="pill" data-amount="150">$150</button>
+                <button type="button" class="pill active" data-amount="250">$250</button>
+                <button type="button" class="pill" data-amount="500">$500</button>
+                <button type="button" class="pill" data-amount="1000">$1,000</button>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span>Recipient Name</span>
+                  <input type="text" id="giftRecipient" placeholder="e.g., Alex Morgan" maxlength="32" />
+                </label>
+                <label class="field">
+                  <span>Custom Amount ($)</span>
+                  <input type="number" id="giftCustomAmount" min="50" max="5000" placeholder="250" />
+                </label>
+              </div>
+              <button type="button" class="btn btn-primary" id="reserveGiftBtn">Reserve Gift Voucher →</button>
+            </div>
+          </div>
+
+          <div class="gift-preview-wrap">
+            <div class="gift-card-visual">
+              <div class="gc-top">
+                <span class="brand-name">APEX <span class="gold">STUDIO</span></span>
+                <span class="mono small muted">E-GIFT VOUCHER</span>
+              </div>
+              <div class="gc-amount mono" id="gcAmountDisplay">$250</div>
+              <div class="gc-bottom">
+                <div>
+                  <span class="gc-label">Issued For</span>
+                  <div class="gc-recipient" id="gcRecipientDisplay">Valued Guest</div>
+                </div>
+                <div class="gc-right">
+                  <span class="gc-label">Valid For</span>
+                  <div class="mono small">No Expiration</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header center">
+          <div class="section-kicker">Got Questions?</div>
+          <h2 class="section-title">Frequently asked <span class="gold-text">questions.</span></h2>
+          <p class="section-desc">Everything you need to know about duration, curing, mobile service, warranty care, and pricing.</p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Complete Interactive Appointment Booking Section -->
+    <section class="section section-alt" id="booking">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-kicker">Instant Online Scheduling</div>
+          <h2 class="section-title">Book your <span class="gold-text">appointment.</span></h2>
+          <p class="section-desc">No prepayment required for detailing bookings. Receive instant confirmation, a booking code, and calendar invite.</p>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="form-group-block">
+              <h3 class="form-block-title"><span class="mono gold">01</span> Vehicle &amp; Service</h3>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Vehicle Type *</span>
+                  <select id="bookVehicleType" required></select>
+                </label>
+                <label class="field">
+                  <span>Package Tier *</span>
+                  <select id="bookPackage" required></select>
+                </label>
+                <label class="field">
+                  <span>Year, Make &amp; Model *</span>
+                  <input type="text" id="bookVehicleModel" placeholder="e.g., 2024 Porsche 911 GT3" required />
+                </label>
+                <label class="field">
+                  <span>Paint Color &amp; Condition</span>
+                  <select id="bookCondition">
+                    <option value="Well Maintained">Well Maintained (Light dust/marks)</option>
+                    <option value="Average Wear">Average Daily Driver (Light swirls)</option>
+                    <option value="Heavy Swirls / Pet Hair">Needs Deep Reset (Heavy swirls/stains)</option>
+                    <option value="New Delivery">Brand New Delivery Prep</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field">
+                <span>Add-Ons Selected</span>
+                <div class="booking-addons-chips" id="bookingAddonsChips"></div>
+              </div>
+            </div>
+
+            <div class="form-group-block">
+              <h3 class="form-block-title"><span class="mono gold">02</span> Location, Date &amp; Time</h3>
+              <div class="mode-toggle-row" id="bookingModeToggle">
+                <button type="button" class="mode-btn active" data-mode="studio">
+                  <strong>In-Studio Drop-Off</strong>
+                  <span>742 Harrison St, Bay 4</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="mobile">
+                  <strong>Mobile Valet (+$49)</strong>
+                  <span>We come to your location</span>
+                </button>
+              </div>
+
+              <label class="field" id="mobileAddressField" hidden>
+                <span>Mobile Service Street Address &amp; City *</span>
+                <input type="text" id="bookMobileAddress" placeholder="e.g., 1230 Chestnut St, Apt / Gate code, SF" />
+              </label>
+
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Preferred Date *</span>
+                  <input type="date" id="bookDate" required />
+                </label>
+                <div class="field">
+                  <span>Select Arrival Window *</span>
+                  <div class="time-slots" id="timeSlots">
+                    <button type="button" class="slot-btn active" data-slot="08:30 AM">08:30 AM</button>
+                    <button type="button" class="slot-btn" data-slot="10:00 AM">10:00 AM</button>
+                    <button type="button" class="slot-btn" data-slot="12:30 PM">12:30 PM</button>
+                    <button type="button" class="slot-btn" data-slot="02:30 PM">02:30 PM</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group-block">
+              <h3 class="form-block-title"><span class="mono gold">03</span> Contact Details</h3>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Full Name *</span>
+                  <input type="text" id="bookName" placeholder="Your full name" required />
+                </label>
+                <label class="field">
+                  <span>Phone Number *</span>
+                  <input type="tel" id="bookPhone" placeholder="(415) 555-0199" required />
+                </label>
+                <label class="field field-span-2">
+                  <span>Email Address *</span>
+                  <input type="email" id="bookEmail" placeholder="you@example.com" required />
+                </label>
+                <label class="field field-span-2">
+                  <span>Special Notes / Concerns (Optional)</span>
+                  <textarea id="bookNotes" rows="3" placeholder="Tell us about pet hair, deep scratches, ceramic maintenance, parking garage height, or gift voucher code..."></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-error" id="bookingFormError" role="alert" hidden></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Confirm Appointment Request</button>
+            <p class="form-footnote">By submitting, you request a reserved slot. No credit card is charged today.</p>
+          </form>
+
+          <!-- Sticky Summary Card -->
+          <aside class="booking-summary" aria-label="Booking Summary">
+            <div class="summary-head">
+              <h3>Live Estimate Summary</h3>
+              <span class="badge-live">Instant Quote</span>
+            </div>
+            <div class="summary-rows" id="bookingSummaryRows"></div>
+            <div class="summary-total-row">
+              <div>
+                <div class="muted small">Estimated Total</div>
+                <div class="summary-duration mono small" id="summaryDuration">6 hrs</div>
+              </div>
+              <div class="summary-total-price mono gold" id="summaryTotal">$449</div>
+            </div>
+            <div class="summary-perks">
+              <div>✓ Zero online deposit for standard details</div>
+              <div>✓ Free weather reschedule for mobile valet</div>
+              <div>✓ Satisfaction inspection before payment</div>
+              <div>✓ Digital before/after photo report included</div>
+            </div>
+            <div class="summary-help">
+              <span>Need custom fleet or exotic advice?</span>
+              <a href="tel:+14158904420" class="gold">Call (+92) 3039921468</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Strip -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="section-kicker">Direct Concierge</div>
+            <h2 class="section-title">Visit or reach <span class="gold-text">our studio.</span></h2>
+            <p class="muted">Have a rare finish, matte factory paint, fleet of vehicles, or PPF quote question? Speak directly with our lead technician.</p>
+            <div class="contact-info-list">
+              <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <div>
+                  <strong>Studio Address</strong>
+                  <div class="muted small">Main-Satina Road Faisalabad</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">📞</span>
+                <div>
+                  <strong>Phone &amp; SMS Quotes</strong>
+                  <div class="muted small"><a href="tel:+14158904420">(+92) 3039921468</a></div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">✉️</span>
+                <div>
+                  <strong>Email</strong>
+                  <div class="muted small"><a href="mailto:concierge@apexautostudio.com">apex@gmail.com</a></div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">🕒</span>
+                <div>
+                  <strong>Studio Hours</strong>
+                  <div class="muted small">Mon–Fri: 8:00 AM – 6:30 PM • Sat: 9:00 AM – 5:00 PM • Sun: By Appt.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="quick-quote-card" id="contactForm">
+            <h3>Request a Free Callback / Quote</h3>
+            <p class="muted small">Leave your number and vehicle info—we reply within 30 business minutes.</p>
+            <label class="field">
+              <span>Name</span>
+              <input type="text" id="contactName" placeholder="Your name" required />
+            </label>
+            <label class="field">
+              <span>Phone or Email</span>
+              <input type="text" id="contactReach" placeholder="(415) 555-0144 or email" required />
+            </label>
+            <label class="field">
+              <span>Message / Vehicle</span>
+              <textarea id="contactMsg" rows="3" placeholder="e.g., Looking for full front PPF quote on a 2025 BMW M4..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <path d="M16 3L29 27H22.2L16 15L9.8 27H3L16 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M11.5 22H20.5" stroke="#D4A853" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">APEX</span>
+              <span class="brand-sub">AUTO STUDIO</span>
+            </span>
+          </a>
+          <p class="muted small footer-about">San Francisco's premier studio for concours detailing, paint correction, 9H ceramic coatings, and self-healing paint protection film.</p>
+          <div class="social-row">
+            <a href="#gallery" aria-label="Instagram">IG</a>
+            <a href="#gallery" aria-label="YouTube">YT</a>
+            <a href="#reviews" aria-label="Google Reviews">G★</a>
+            <a href="#contact" aria-label="Email">@</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Exterior Detailing</a>
+          <a href="#services">Interior Restoration</a>
+          <a href="#services">Paint Correction</a>
+          <a href="#services">Ceramic Coating</a>
+          <a href="#services">Paint Protection Film</a>
+          <a href="#services">Ceramic Window Tint</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <a href="#packages">Pricing Calculator</a>
+          <a href="#results">Before &amp; After</a>
+          <a href="#gallery">Portfolio Gallery</a>
+          <a href="#memberships">Maintenance Club</a>
+          <a href="#gift-cards">Gift Vouchers</a>
+          <a href="#faq">FAQ &amp; Care Guide</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Seasonal Offers &amp; Tips</h4>
+          <p class="muted small">Join 1,800+ owners receiving wash tips and priority spring booking alerts.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="you@example.com" required aria-label="Email address" />
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+          <div class="footer-mini-hours muted small">
+            <div>Mon–Fri 8:00 AM – 6:30 PM</div>
+            <div>Sat 9:00 AM – 5:00 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> Apex Auto Studio LLC. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#faq">Warranty Terms</a>
+          <a href="#faq">Cancellation Policy</a>
+          <a href="#contact">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Details Modal -->
+  <div class="modal-backdrop" id="serviceModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" data-close-modal="serviceModal" aria-label="Close modal">&times;</button>
+      <div class="modal-hero-img-wrap">
+        <img src="" alt="" id="serviceModalImg" />
+      </div>
+      <div class="modal-body">
+        <span class="service-pill" id="serviceModalCategory"></span>
+        <h3 id="serviceModalTitle"></h3>
+        <p class="muted" id="serviceModalSummary"></p>
+        <div class="modal-meta-row">
+          <div><span class="muted small">Starting From</span><div class="mono gold strong" id="serviceModalPrice"></div></div>
+          <div><span class="muted small">Estimated Time</span><div class="mono strong" id="serviceModalDuration"></div></div>
+        </div>
+        <h4>What's Included</h4>
+        <ul class="check-list" id="serviceModalList"></ul>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="serviceModal">Close</button>
+          <a href="#booking" class="btn btn-primary" id="serviceModalBookBtn">Book This Service →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+    <div class="lightbox-card">
+      <button type="button" class="icon-close modal-close" data-close-modal="lightboxModal" aria-label="Close lightbox">&times;</button>
+      <div class="lightbox-media">
+        <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="Previous project">‹</button>
+        <img src="" alt="" id="lbImg" />
+        <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="Next project">›</button>
+      </div>
+      <div class="lightbox-info">
+        <span class="service-pill" id="lbCategory"></span>
+        <h3 id="lbTitle"></h3>
+        <div class="lb-specs">
+          <div><span class="muted small">Vehicle</span><strong id="lbVehicle"></strong></div>
+          <div><span class="muted small">Service Performed</span><strong id="lbService"></strong></div>
+          <div><span class="muted small">Time Invested</span><strong class="mono gold" id="lbHours"></strong></div>
+          <div><span class="muted small">System Used</span><strong id="lbProduct"></strong></div>
+        </div>
+        <p class="muted small" id="lbNotes"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-compact">
+      <button type="button" class="icon-close modal-close" data-close-modal="confirmModal" aria-label="Close confirmation">&times;</button>
+      <div class="confirm-body">
+        <div class="confirm-check">✓</div>
+        <div class="section-kicker">Reservation Received</div>
+        <h3 id="confirmTitle">Your slot is requested!</h3>
+        <p class="muted small">Reference code <strong class="mono gold" id="confirmCode">APX-0000</strong>. Our studio concierge will confirm via SMS &amp; email shortly.</p>
+        <div class="confirm-summary" id="confirmDetails"></div>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-primary" id="downloadIcsBtn">Add to Calendar (.ics)</button>
+          <button type="button" class="btn btn-outline" id="copyBookingBtn">Copy Summary</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="bookingsBackdrop" hidden></div>
+  <aside class="bookings-drawer" id="bookingsDrawer" aria-hidden="true" aria-label="Saved Bookings">
+    <div class="drawer-head">
+      <div>
+        <h3>My Bookings</h3>
+        <span class="muted small">Saved in your browser</span>
+      </div>
+      <button type="button" class="icon-close" id="closeBookingsBtn" aria-label="Close bookings">&times;</button>
+    </div>
+    <div class="bookings-drawer-body" id="savedBookingsList"></div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
